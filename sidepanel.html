@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Business Scout</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header glass-panel fade-in-up">
+        <div>
+          <p class="eyebrow">AI Market Recon</p>
+          <h1>Business Scout</h1>
+        </div>
+        <div class="live-indicator" aria-label="Live status">
+          <span class="live-dot"></span>
+          <span>Live</span>
+        </div>
+      </header>
+
+      <main class="content-stack">
+        <section class="hero-card glass-panel fade-in-up" data-card>
+          <div class="hero-topline">
+            <span class="signal-pill">Current Website</span>
+            <span class="site-url" id="siteUrl">Waiting for page…</span>
+          </div>
+
+          <div class="business-block">
+            <div class="logo-shell pulse-glow">
+              <img id="businessLogo" alt="Business logo" hidden />
+              <div class="logo-fallback" id="logoFallback">BS</div>
+            </div>
+
+            <div class="business-copy">
+              <p class="section-label">Detected Business</p>
+              <h2 id="businessName">Open a website to begin.</h2>
+              <p class="host-line" id="businessHost">Open a website to analyze brand signals.</p>
+
+              <div class="intel-strip">
+                <span class="intel-chip" id="intelSource">Metadata scan ready</span>
+                <span class="intel-chip" id="intelSocials">0 socials detected</span>
+              </div>
+
+              <div class="summary-panel">
+                <p class="section-label">Scout Brief</p>
+                <p id="businessDescription" class="typewriter-target">
+                  Business Scout extracts company identity, description, brand image, and social channels directly from the current tab.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="social-card glass-panel fade-in-up" id="socialSection" hidden>
+          <div class="section-heading-row">
+            <h3>Detected Channels</h3>
+            <span class="section-chip" id="socialCount">0 links</span>
+          </div>
+          <div class="social-grid" id="socialGrid"></div>
+        </section>
+
+        <section class="action-card glass-panel fade-in-up">
+          <div class="section-heading-row">
+            <h3>Copy Brief</h3>
+          </div>
+          <p class="action-note">Copy the full business snapshot for outreach, research notes, or CRM enrichment.</p>
+          <button id="copyButton" class="copy-button" type="button">
+            <span class="copy-label">Copy Business Brief</span>
+            <span class="copy-feedback" aria-hidden="true">Copied</span>
+          </button>
+        </section>
+      </main>
+    </div>
+
+    <template id="socialLinkTemplate">
+      <a class="social-link" target="_blank" rel="noreferrer noopener">
+        <span class="social-icon"></span>
+        <span class="social-name"></span>
+      </a>
+    </template>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
